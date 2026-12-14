@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grandmaster Chess</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon">♞</span>
+        <h1>Grandmaster Chess</h1>
+      </div>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-view="home">Home</button>
+        <button class="nav-btn" data-view="play">Play</button>
+        <button class="nav-btn" data-view="puzzles">Puzzles</button>
+        <button class="nav-btn" data-view="replay">Replay</button>
+        <button class="nav-btn" data-view="profile" id="nav-profile">Profile</button>
+        <button class="nav-btn" data-view="history" id="nav-history">History</button>
+        <button class="nav-btn" data-view="leaderboard">Leaderboard</button>
+      </nav>
+      <div class="auth-bar" id="auth-bar">
+        <button id="btn-nav-login" class="btn">Login</button>
+        <button id="btn-nav-register" class="btn btn-primary">Register</button>
+        <div id="user-pill" class="user-pill hidden">
+          <span id="user-pill-avatar">♔</span>
+          <span id="user-pill-name">Player</span>
+          <button id="btn-logout" class="btn btn-sm">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Homepage View -->
+    <section id="view-home" class="page-view">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="hero-badge">♞ Grandmaster Chess Arena</div>
+          <h2>Master Strategy. Play Anywhere.</h2>
+          <p class="hero-desc">Challenge an Iterative-Deepening Web Worker AI across 4 difficulty levels, compete in real-time server-validated Online Multiplayer, or sharpen your tactics with Daily Chess Puzzles.</p>
+          <div class="hero-actions">
+            <button id="btn-home-play" class="btn btn-primary btn-lg">▶ Play Now</button>
+            <button id="btn-home-puzzles" class="btn btn-lg">🧩 Daily Puzzle</button>
+          </div>
+        </div>
+        <div class="hero-emblem" aria-hidden="true">
+          <div class="emblem-grid">
+            <span class="em-sq light">♜</span><span class="em-sq dark">♞</span><span class="em-sq light">♝</span><span class="em-sq dark">♛</span>
+            <span class="em-sq dark">♟</span><span class="em-sq light">♟</span><span class="em-sq dark">♟</span><span class="em-sq light">♟</span>
+            <span class="em-sq light"></span><span class="em-sq dark">♘</span><span class="em-sq light"></span><span class="em-sq dark"></span>
+            <span class="em-sq dark">♙</span><span class="em-sq light">♙</span><span class="em-sq dark">♙</span><span class="em-sq light">♔</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <article class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3>AI Chess Engine</h3>
+          <p>Four calibrated levels — Easy, Medium, Hard, and Expert — powered by Minimax, Alpha-Beta Pruning, and Iterative Deepening in a background Web Worker.</p>
+          <button id="btn-home-ai" class="btn btn-sm">Play vs AI</button>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h3>Online Multiplayer</h3>
+          <p>Create or join 6-character rooms with server-side move validation, automatic reconnection, Resign, Offer Draw, and Rematch.</p>
+          <button id="btn-home-online" class="btn btn-sm">Play Online</button>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🧩</div>
+          <h3>Chess Puzzles</h3>
+          <p>Solve the Daily Chess Puzzle, Checkmate in 1, Checkmate in 2, and tactical combinations with live engine validation and score tracking.</p>
+          <button id="btn-home-puzzle-card" class="btn btn-sm">Open Puzzles</button>
+        </article>
+
+        <article class="feature-card" id="home-stats-card">
+          <div class="feature-icon">📊</div>
+          <h3>Player Statistics</h3>
+          <div id="home-stats-preview" class="home-stats-preview">
+            <p>Sign in to track your wins, winning streaks, match history, replays, and global leaderboard rank.</p>
+          </div>
+          <button id="btn-home-profile" class="btn btn-sm">View Profile</button>
+        </article>
+      </div>
+    </section>
+
+    <div id="view-play" class="page-view hidden">
+      <div class="controls-bar sub-controls-bar">
+        <select id="mode-select" aria-label="Game Mode">
+          <option value="ai-easy">vs AI (Easy)</option>
+          <option value="ai-medium" selected>vs AI (Medium)</option>
+          <option value="ai-hard">vs AI (Hard)</option>
+          <option value="ai-expert">vs AI (Expert)</option>
+          <option value="pvp">2 Players (Pass &amp; Play)</option>
+          <option value="online">Online Multiplayer</option>
+        </select>
+        <select id="timer-select" aria-label="Time Control">
+          <option value="0">No Timer</option>
+          <option value="180">3 min (Blitz)</option>
+          <option value="300" selected>5 min (Blitz)</option>
+          <option value="600">10 min (Rapid)</option>
+        </select>
+        <select id="theme-select" aria-label="Board Theme">
+          <option value="blue">Classic Blue</option>
+          <option value="emerald">Emerald</option>
+          <option value="wood">Warm Wood</option>
+          <option value="midnight">Midnight</option>
+        </select>
+        <button id="btn-new-game" class="btn btn-primary">New Game</button>
+        <button id="btn-hint" class="btn" title="Show Best Move Hint">💡 Hint</button>
+        <button id="btn-undo" class="btn">Undo</button>
+        <button id="btn-flip" class="btn">Flip Board</button>
+        <button id="btn-sound" class="btn" title="Toggle Sound">🔊</button>
+      </div>
+
+    <div id="online-lobby" class="online-lobby hidden">
+      <div class="lobby-actions">
+        <button id="btn-create-room" class="btn btn-primary">Create Room</button>
+        <div class="join-group">
+          <input id="room-code-input" type="text" maxlength="6" placeholder="Room Code" aria-label="Room Code" />
+          <button id="btn-join-room" class="btn">Join Room</button>
+        </div>
+      </div>
+      <div class="online-match-controls hidden" id="online-match-controls">
+        <span id="opponent-status-badge" class="opponent-badge offline">○ Waiting</span>
+        <button id="btn-offer-draw" class="btn">Offer Draw</button>
+        <button id="btn-resign" class="btn btn-danger">Resign</button>
+        <button id="btn-rematch" class="btn btn-primary hidden">Rematch</button>
+      </div>
+      <div id="online-status" class="online-status">Create a room or enter a code to play online</div>
+      <div id="online-prompt-banner" class="online-prompt-banner hidden">
+        <span id="online-prompt-text"></span>
+        <div class="online-prompt-actions">
+          <button id="btn-prompt-accept" class="btn btn-primary">Accept</button>
+          <button id="btn-prompt-decline" class="btn">Decline</button>
+        </div>
+      </div>
+      <div id="resign-confirm-banner" class="online-prompt-banner hidden">
+        <span>Are you sure you want to resign this match?</span>
+        <div class="online-prompt-actions">
+          <button id="btn-resign-confirm" class="btn btn-danger">Yes, Resign</button>
+          <button id="btn-resign-cancel" class="btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="game-layout">
+      <section class="board-section">
+        <div class="player-bar" id="top-player-bar">
+          <div class="player-info">
+            <span class="player-avatar black-avatar">♚</span>
+            <div class="player-meta">
+              <div class="player-title-row">
+                <span class="player-name" id="top-player-name">Black (AI)</span>
+                <span class="player-color-tag black" id="top-color-tag">Black</span>
+                <span class="turn-pill hidden" id="top-turn-pill">Turn</span>
+              </div>
+              <div class="captured-row" id="top-captured"></div>
+            </div>
+          </div>
+          <div class="player-right">
+            <div class="material-badge" id="top-material"></div>
+            <div class="clock-badge" id="top-clock">05:00</div>
+          </div>
+        </div>
+
+        <div class="board-wrapper">
+          <div id="chessboard" class="chessboard" role="grid" aria-label="Chessboard"></div>
+        </div>
+
+        <div class="player-bar" id="bottom-player-bar">
+          <div class="player-info">
+            <span class="player-avatar white-avatar">♔</span>
+            <div class="player-meta">
+              <div class="player-title-row">
+                <span class="player-name" id="bottom-player-name">White (You)</span>
+                <span class="player-color-tag white" id="bottom-color-tag">White</span>
+                <span class="turn-pill" id="bottom-turn-pill">Turn</span>
+              </div>
+              <div class="captured-row" id="bottom-captured"></div>
+            </div>
+          </div>
+          <div class="player-right">
+            <div class="material-badge" id="bottom-material"></div>
+            <div class="clock-badge" id="bottom-clock">05:00</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="status-card" id="status-card">
+          <div class="status-top-row">
+            <div class="turn-indicator" id="turn-indicator">
+              <span class="turn-dot white"></span>
+              <span id="status-text">White's turn</span>
+            </div>
+            <span class="duration-badge" id="match-duration" title="Match Duration">⏱ 00:00</span>
+          </div>
+          <div class="sub-status" id="sub-status">Select a piece to move</div>
+          <div id="gameover-quick-actions" class="gameover-quick-actions hidden">
+            <button id="btn-quick-replay" class="btn btn-sm">▶ Replay</button>
+            <button id="btn-quick-pgn" class="btn btn-sm">⬇ PGN</button>
+          </div>
+        </div>
+
+        <div class="history-card">
+          <div class="history-header">
+            <h2>Move History</h2>
+            <span id="move-count" class="move-count">0 moves</span>
+          </div>
+          <div class="move-list" id="move-list"></div>
+        </div>
+      </aside>
+    </main>
+    </div>
+
+    <!-- Login View -->
+    <section id="view-login" class="page-view hidden">
+      <div class="auth-card">
+        <h2>Sign In to Grandmaster Chess</h2>
+        <p class="auth-subtitle">Access your profile, match history, and ranked online play.</p>
+        <form id="login-form" class="auth-form">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" required placeholder="Enter password" />
+          </div>
+          <div id="login-message" class="form-feedback hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full">Login</button>
+        </form>
+        <p class="auth-switch">Don't have an account? <button type="button" class="link-btn" id="goto-register">Register</button></p>
+      </div>
+    </section>
+
+    <!-- Register View -->
+    <section id="view-register" class="page-view hidden">
+      <div class="auth-card">
+        <h2>Create Your Account</h2>
+        <p class="auth-subtitle">Track your wins, streaks, and climb the leaderboard.</p>
+        <form id="register-form" class="auth-form">
+          <div class="form-group">
+            <label for="reg-username">Username</label>
+            <input id="reg-username" type="text" required minlength="3" maxlength="20" placeholder="Grandmaster_99" />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" type="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <input id="reg-password" type="password" required minlength="6" placeholder="Minimum 6 characters" />
+          </div>
+          <div class="form-group">
+            <label for="reg-confirm">Confirm Password</label>
+            <input id="reg-confirm" type="password" required minlength="6" placeholder="Repeat password" />
+          </div>
+          <div id="register-message" class="form-feedback hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        </form>
+        <p class="auth-switch">Already registered? <button type="button" class="link-btn" id="goto-login">Login</button></p>
+      </div>
+    </section>
+
+    <!-- Player Profile View -->
+    <section id="view-profile" class="page-view hidden">
+      <div class="panel-card">
+        <div class="profile-header">
+          <div class="profile-avatar-lg" id="profile-avatar">♔</div>
+          <div>
+            <h2 id="profile-username">Player</h2>
+            <p class="auth-subtitle" id="profile-joined">Member since —</p>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-val" id="stat-total">0</div><div class="stat-lbl">Total Matches</div></div>
+          <div class="stat-box"><div class="stat-val stat-win" id="stat-wins">0</div><div class="stat-lbl">Wins</div></div>
+          <div class="stat-box"><div class="stat-val stat-loss" id="stat-losses">0</div><div class="stat-lbl">Losses</div></div>
+          <div class="stat-box"><div class="stat-val" id="stat-draws">0</div><div class="stat-lbl">Draws</div></div>
+          <div class="stat-box"><div class="stat-val" id="stat-winrate">0%</div><div class="stat-lbl">Win %</div></div>
+          <div class="stat-box"><div class="stat-val" id="stat-streak">0</div><div class="stat-lbl">Current Streak</div></div>
+          <div class="stat-box"><div class="stat-val" id="stat-best-streak">0</div><div class="stat-lbl">Best Streak</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Match History View -->
+    <section id="view-history" class="page-view hidden">
+      <div class="panel-card">
+        <div class="panel-title-row">
+          <h2>Match History</h2>
+          <button id="btn-refresh-history" class="btn btn-sm">Refresh</button>
+        </div>
+        <div class="history-filters">
+          <input id="history-search" type="text" placeholder="Search opponent..." aria-label="Search opponent" />
+          <select id="history-filter-result" aria-label="Filter by result">
+            <option value="all">All Results</option>
+            <option value="win">Wins</option>
+            <option value="loss">Losses</option>
+            <option value="draw">Draws</option>
+          </select>
+          <select id="history-filter-mode" aria-label="Filter by mode">
+            <option value="all">All Modes</option>
+            <option value="Online Multiplayer">Online Multiplayer</option>
+          </select>
+          <select id="history-sort-date" aria-label="Sort by date">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Opponent</th>
+                <th>Result</th>
+                <th>Color</th>
+                <th>Mode</th>
+                <th>Duration</th>
+                <th>Date &amp; Time</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chess Puzzles View -->
+    <section id="view-puzzles" class="page-view hidden">
+      <div class="sub-controls-bar controls-bar">
+        <select id="puzzle-filter-select" aria-label="Puzzle Difficulty">
+          <option value="daily">Daily Puzzle</option>
+          <option value="all">All Puzzles</option>
+          <option value="beginner">Beginner (Mate in 1)</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced (Mate in 2)</option>
+        </select>
+        <select id="puzzle-select" aria-label="Select Puzzle"></select>
+        <button id="btn-puzzle-hint" class="btn">💡 Puzzle Hint</button>
+        <button id="btn-puzzle-reset" class="btn">Reset</button>
+        <button id="btn-puzzle-next" class="btn btn-primary">Next Puzzle</button>
+        <span class="puzzle-score-badge" id="puzzle-score-badge">Score: 0 | Solved: 0</span>
+      </div>
+      <div class="game-layout">
+        <section class="board-section">
+          <div class="board-wrapper">
+            <div id="puzzle-board" class="chessboard" role="grid" aria-label="Puzzle Board"></div>
+          </div>
+        </section>
+        <aside class="sidebar">
+          <div class="status-card" id="puzzle-status-card">
+            <div class="turn-indicator" id="puzzle-title">Puzzle</div>
+            <div class="sub-status" id="puzzle-category">Find the best move!</div>
+            <div class="puzzle-feedback" id="puzzle-feedback"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Game Replay View -->
+    <section id="view-replay" class="page-view hidden">
+      <div class="sub-controls-bar controls-bar">
+        <button id="btn-replay-first" class="btn" title="First Move">⏮ First</button>
+        <button id="btn-replay-prev" class="btn" title="Previous Move">◀ Prev</button>
+        <button id="btn-replay-play" class="btn btn-primary" title="Auto Replay">▶ Play</button>
+        <button id="btn-replay-next" class="btn" title="Next Move">▶ Next</button>
+        <button id="btn-replay-last" class="btn" title="Last Move">⏭ Last</button>
+        <select id="replay-speed" aria-label="Replay Speed">
+          <option value="1400">0.5x Speed</option>
+          <option value="800" selected>1x Speed</option>
+          <option value="400">2x Speed</option>
+        </select>
+        <button id="btn-replay-pgn" class="btn">⬇ Download PGN</button>
+      </div>
+      <div class="game-layout">
+        <section class="board-section">
+          <div class="board-wrapper">
+            <div id="replay-board" class="chessboard" role="grid" aria-label="Replay Board"></div>
+          </div>
+        </section>
+        <aside class="sidebar">
+          <div class="status-card">
+            <div class="turn-indicator" id="replay-match-title">Game Replay</div>
+            <div class="sub-status" id="replay-match-meta">Finish a game or select one from Match History to replay.</div>
+          </div>
+          <div class="history-card">
+            <div class="history-header">
+              <h2>Replay Moves</h2>
+              <span id="replay-ply-count" class="move-count">0 / 0</span>
+            </div>
+            <div class="move-list" id="replay-move-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Leaderboard View -->
+    <section id="view-leaderboard" class="page-view hidden">
+      <div class="panel-card">
+        <div class="panel-title-row">
+          <h2>Global Leaderboard</h2>
+          <button id="btn-refresh-leaderboard" class="btn btn-sm">Refresh</button>
+        </div>
+        <p class="ranking-note" id="leaderboard-method">Ranked by Points (Win = 3 pts, Draw = 1 pt), tie-broken by Win %, Total Wins, and Total Matches.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Wins</th>
+                <th>Matches</th>
+                <th>Win %</th>
+                <th>Points</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Pawn Promotion Modal -->
+  <div id="promotion-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Choose promotion piece">
+    <div class="modal-content">
+      <h3>Promote Pawn</h3>
+      <div class="promotion-choices" id="promotion-choices"></div>
+    </div>
+  </div>
+
+  <!-- Game Result Modal -->
+  <div id="result-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Game Result">
+    <div class="modal-content result-modal-content">
+      <div class="result-trophy">🏆</div>
+      <h3 id="result-modal-title">Game Over</h3>
+      <p id="result-modal-sub" class="auth-subtitle"></p>
+      <p id="result-modal-duration" class="result-duration"></p>
+      <div class="result-modal-actions">
+        <button id="btn-result-replay" class="btn">▶ Replay Match</button>
+        <button id="btn-result-pgn" class="btn">⬇ Download PGN</button>
+        <button id="btn-result-newgame" class="btn btn-primary">New Game</button>
+        <button id="btn-result-close" class="btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+  <script src="puzzles.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
