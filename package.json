@@ -1,0 +1,23 @@
+{
+  "name": "new-folder",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+
+  "scripts": {
+    "start": "node chess-game/server.js"
+  },
+
+  "engines": {
+    "node": ">=22.5.0"
+  },
+
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RahulRaj-Codder/Full-Stack-Chess-Game-with-AI-and-Online-Multiplayer.git (push)"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
